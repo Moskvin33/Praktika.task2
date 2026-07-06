@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="javaStudent" class="task1.JavaStudent"/>
+    <bean id="pythonStudent" class="task1.PythonStudent"/>
+    <bean id="cppStudent" class="task1.CppStudent"/> <!-- Новый бин -->
+
+    <!-- Внедряем нового C++ студента через конструктор -->
+    <bean id="department" class="task1.Department">
+        <constructor-arg ref="cppStudent"/>
+    </bean>
+</beans>
